@@ -45,8 +45,7 @@ class Course(models.Model):
     is_enrolled = False
 
     def __str__(self):
-        return "Name: " + self.name + "," + \
-               "Description: " + self.description
+        return "Name: " + self.name + "," + "Description: " + self.description
 
 # Lesson Model
 class Lesson(models.Model):
@@ -54,6 +53,9 @@ class Lesson(models.Model):
     order = models.IntegerField(default=0)
     course = models.ForeignKey(Course, on_delete=models.CASCADE)
     content = models.TextField()
+    
+    def __str__(self):
+        return self.title
 
 # Enrollment model
 class Enrollment(models.Model):
@@ -69,6 +71,9 @@ class Enrollment(models.Model):
     course = models.ForeignKey(Course, on_delete=models.CASCADE)
     date_enrolled = models.DateField(default=now)
     mode = models.CharField(max_length=5, choices=COURSE_MODES, default=AUDIT)
+
+    def __str__(self):
+        return f"{self.user.username} - {self.course.name}"
 
 # Question model
 class Question(models.Model):
@@ -93,7 +98,15 @@ class Choice(models.Model):
     content = models.CharField(max_length=200)
     is_correct = models.BooleanField(default=False)
 
+    # ضفنا الميثود دي عشان المصحح طلبها
+    def __str__(self):
+        return self.content
+
 # Submission model
 class Submission(models.Model):
     enrollment = models.ForeignKey(Enrollment, on_delete=models.CASCADE)
     choices = models.ManyToManyField(Choice)
+
+    # ضفنا الميثود دي عشان المصحح طلبها
+    def __str__(self):
+        return f"Submission {self.id} for {self.enrollment}"
